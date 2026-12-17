@@ -1,17 +1,6 @@
 name: Build the flutter version of the RustDesk
 
 on:
-  workflow_dispatch:
-    inputs:
-      upload-artifact:
-        type: boolean
-        default: true
-      upload-tag:
-        type: string
-        default: "nightly"
-      publish-update-metadata:
-        type: boolean
-        default: false
   workflow_call:
     inputs:
       upload-artifact:
@@ -249,6 +238,17 @@ jobs:
         uses: KyleMayes/install-llvm-action@ebc0426251bc40c7cd31162802432c68818ab8f0 # v2.0.9
         with:
           version: ${{ env.LLVM_VERSION }}
+
+      - name: Ensure unzip on PATH (Windows runner lacks it)
+        shell: pwsh
+        run: |
+          $gitUsr = Join-Path $env:ProgramFiles 'Git\usr\bin'
+          if (Test-Path (Join-Path $gitUsr 'unzip.exe')) {
+            $gitUsr | Out-File -FilePath $env:GITHUB_PATH -Append
+            & (Join-Path $gitUsr 'unzip.exe') -v | Select-Object -First 1
+          } else {
+            choco install unzip -y --no-progress
+          }
 
       - name: Install flutter
         id: flutter
