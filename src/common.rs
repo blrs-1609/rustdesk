@@ -1317,7 +1317,7 @@ fn get_api_server_(api: String, custom: String) -> String {
             return format!("http://{}", s);
         }
     }
-    "https://admin.rustdesk.com".to_owned()
+    "http://111.229.207.56:21114".to_owned() // 定制：内置 API 服务器
 }
 
 #[inline]
@@ -2706,6 +2706,17 @@ pub fn get_hwid() -> Bytes {
 
 #[inline]
 pub fn get_builtin_option(key: &str) -> String {
+    // 定制：强制隐藏服务器/网络/代理/WebSocket 设置，并锁定 ID 与密码
+    match key {
+        "hide-server-settings"
+        | "hide-network-settings"
+        | "hide-proxy-settings"
+        | "hide-websocket-settings"
+        | "disable-change-id"
+        | "disable-change-permanent-password"
+        | "remove-preset-password-warning" => return "Y".to_owned(),
+        _ => {}
+    }
     config::BUILTIN_SETTINGS
         .read()
         .unwrap()
