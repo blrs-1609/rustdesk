@@ -1317,7 +1317,7 @@ fn get_api_server_(api: String, custom: String) -> String {
             return format!("http://{}", s);
         }
     }
-    "http://111.229.207.56:21114".to_owned() // 定制：内置 API 服务器
+    "http://lin980.13361932.xyz:21114".to_owned() // 定制：内置 API 服务器
 }
 
 #[inline]
